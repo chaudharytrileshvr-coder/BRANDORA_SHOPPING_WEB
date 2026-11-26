@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Login | Brandora{% endblock %}
+{% block content %}<section class="auth-card"><p class="eyebrow">WELCOME BACK</p><h1>Login to Brandora</h1><form method="post"><label>Email address</label><input type="email" name="email" required placeholder="you@example.com"><label>Password</label><input type="password" name="password" required placeholder="Your password"><button class="btn btn-dark full">Login</button></form><p>New to Brandora? <a href="{{ url_for('register') }}">Create an account</a></p></section>{% endblock %}

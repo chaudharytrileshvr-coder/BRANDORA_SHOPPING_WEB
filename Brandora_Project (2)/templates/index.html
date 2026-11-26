@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">THE BRAND EDIT · 2026</p><h1>Wear the label.<br><em>Own the look.</em></h1><p>Discover a considered collection of iconic brands and everyday essentials.</p><a class="btn btn-light" href="#collection">Explore collection <i class="ri-arrow-right-line"></i></a></div>
+  <div class="hero-image"></div><div class="hero-stamp">ONLY<br>THE<br>BRANDS</div>
+</section>
+<section class="section" id="collection">
+  <div class="section-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Latest collection</h2></div><span>STYLE THAT SPEAKS.</span></div>
+  <div class="filters"><a class="{% if not selected_category %}active{% endif %}" href="{{ url_for('home') }}">All</a><a class="{% if selected_category == 'Men' %}active{% endif %}" href="{{ url_for('home', category='Men') }}">Men</a><a class="{% if selected_category == 'Women' %}active{% endif %}" href="{{ url_for('home', category='Women') }}">Women</a><a class="{% if selected_category == 'Unisex' %}active{% endif %}" href="{{ url_for('home', category='Unisex') }}">Unisex</a></div>
+  {% if products %}<div class="product-grid">{% for product in products %}
+    <article class="product-card"><a href="{{ url_for('product_detail', product_id=product.id) }}" class="product-image"><img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy"><span class="quick-view">VIEW PRODUCT <i class="ri-arrow-right-up-line"></i></span></a>
+      <div class="product-info"><div><p class="brand">{{ product.brand }}</p><h3>{{ product.name }}</h3></div><strong>₹{{ "%.2f"|format(product.price) }}</strong></div>
+      <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="post"><button class="add-btn">ADD TO BAG <i class="ri-add-line"></i></button></form>
+    </article>{% endfor %}</div>{% else %}<p class="empty">No products found. Try another search.</p>{% endif %}
+</section>
+<section class="brand-strip"><span>NIKE</span><span>ADIDAS</span><span>LEVI'S</span><span>PUMA</span><span>AND MORE.</span></section>
+{% endblock %}
